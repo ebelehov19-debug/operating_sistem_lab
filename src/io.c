@@ -74,9 +74,11 @@ int safe_waitpid(pid_t pid, const char *who)
 {
     int status = 0;
     pid_t result;
-    do {
+    do 
+    {
         result = waitpid(pid, &status, 0);
-    } while (result == -1 && errno == EINTR);
+    } 
+    while (result == -1 && errno == EINTR);
     if (result == -1)
     {
         die("waitpid");
